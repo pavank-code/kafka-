@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --canvas: #ffffff;
+  --canvas-soft: #fafafa;
+  --surface-card: #e5e5e5;
+  --surface-chip: #ffffff;
+  --ink: #000000;
+  --body: #555555;
+  --muted: #888888;
+  --hairline: #000000;
+  --hairline-soft: #e5e5e5;
+  --terminal-bg: #000000;
+  --terminal-text: #ffffff;
+  --primary: #e65100;
+  --on-primary: #ffffff;
+  --link: #2383e2;
+  --bevel-light-top: #fdfdfd;
+  --bevel-light-bottom: #8b8b8b;
+  --bevel-dark-top: #515151;
+  --bevel-dark-bottom: #000000;
+  --scrollbar-track: #fcfcfc;
+  --scrollbar-thumb: #8b8b8b;
+}
+
+.dark {
+  --canvas: #0b0b0c;
+  --canvas-soft: #141417;
+  --surface-card: #1c1c21;
+  --surface-chip: #141417;
+  --ink: #f2efe9;
+  --body: #b8b4ac;
+  --muted: #848078;
+  --hairline: #44444d;
+  --hairline-soft: #26262c;
+  --terminal-bg: #050506;
+  --terminal-text: #f2efe9;
+  --primary: #ff6b1a;
+  --on-primary: #000000;
+  --link: #58a6ff;
+  --bevel-light-top: #2c2c33;
+  --bevel-light-bottom: #18181c;
+  --bevel-dark-top: #f2efe9;
+  --bevel-dark-bottom: #c9c5bd;
+  --scrollbar-track: #0b0b0c;
+  --scrollbar-thumb: #44444d;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-newsreader), Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Polsia Bevel Buttons */
+.btn-bevel-light {
+  background: linear-gradient(180deg, var(--bevel-light-top) 0%, var(--bevel-light-bottom) 100%);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), filter 120ms ease;
+}
+
+.btn-bevel-light:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+.btn-bevel-light:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-bevel-dark {
+  background: linear-gradient(180deg, var(--bevel-dark-top) 0%, var(--bevel-dark-bottom) 100%);
+  color: var(--on-primary);
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), filter 120ms ease;
+}
+
+.dark .btn-bevel-dark {
+  color: #0b0b0c;
+}
+
+.btn-bevel-dark:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.btn-bevel-dark:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Task card with crisp 2px bottom-right lip, zero soft drop shadow */
+.task-card {
+  background-color: var(--surface-card);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+  border-radius: 4px;
+}
+
+.task-card-active {
+  background-color: var(--canvas);
+  color: var(--ink);
+  border: 1px solid var(--primary);
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+  border-radius: 4px;
+}
+
+.font-display {
+  font-family: var(--font-instrument), Georgia, serif;
+}
+
+.font-serif-body {
+  font-family: var(--font-newsreader), Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

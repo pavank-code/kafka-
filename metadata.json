@@ -1,0 +1,6 @@
+{
+  "name": "Open Atlas — Distributed Systems",
+  "description": "Free, diagram-led distributed systems and high-level design curriculum with interactive simulators, deep dives, and interview prep for students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
